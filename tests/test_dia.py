@@ -451,3 +451,17 @@ def test_crm_ausente_ou_quebrado_nao_derruba(tmp_path):
     assert dia.retornos_crm(tmp_path / "nada.db", HOJE) == []
     (tmp_path / "ruim.db").write_text("não é sqlite", encoding="utf-8")
     assert dia.retornos_crm(tmp_path / "ruim.db", HOJE) == []
+
+
+def test_retornos_mostram_total_da_fila(tmp_path):
+    import sqlite3
+    banco = _crm(tmp_path)
+    con = sqlite3.connect(banco)
+    con.execute("create table fila(dia text, lead_id integer, tipo text, mensagem text, resultado text)")
+    con.executemany("insert into fila values (?,?,?,?,?)", [("2026-10-09", 1, "1º contato", "x", None),
+                    ("2026-10-09", 2, "1º contato", "x", None), ("2026-10-09", 4, "retomada", "x", None),
+                    ("2026-10-09", 3, "1º contato", "x", "enviei"), ("2026-10-08", 5, "1º contato", "x", None)])
+    con.commit()
+    con.close()
+    linhas = dia.retornos_crm(banco, HOJE)
+    assert linhas[0] == "- [ ] Fila de abordagem: 2 1º contato, 1 retomada (abra a planilha do CRM, aba Fila de hoje)"

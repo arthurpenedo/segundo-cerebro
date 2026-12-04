@@ -183,6 +183,18 @@ def retornos_crm(banco: str | Path | None, hoje: date) -> list[str]:
     except sqlite3.Error:
         return []
     saida = []
+    try:  # fila de abordagem do dia (tabela opcional do CRM): só o total, os detalhes ficam na planilha
+        con = sqlite3.connect(f"file:{banco.as_posix()}?mode=ro", uri=True)
+        try:
+            tipos = dict(con.execute("select tipo, count(*) from fila where dia=? and resultado is null group by tipo",
+                                     (hoje.isoformat(),)).fetchall())
+        finally:
+            con.close()
+        if tipos:
+            partes = ", ".join(f"{n} {t}" for t, n in sorted(tipos.items()))
+            saida.append(f"- [ ] Fila de abordagem: {partes} (abra a planilha do CRM, aba Fila de hoje)")
+    except sqlite3.Error:
+        pass
     for lid, nome, status, alvo, tel, prox in linhas:
         atraso = "" if prox == hoje.isoformat() else f" · desde {_data_br(date.fromisoformat(prox))}"
         digitos = re.sub(r"\D", "", tel or "")
