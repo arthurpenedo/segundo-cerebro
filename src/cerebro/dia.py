@@ -17,6 +17,7 @@ import math
 import os
 import re
 import shutil
+import sqlite3
 import statistics
 import subprocess
 import threading
@@ -38,6 +39,8 @@ CURRICULO = "Curriculos/Para o curriculo.md"
 RADAR = "https://arthurpenedo.github.io/radar-skills-br/"
 TRILHA = "Estudos/Trilha.md"
 VIDA = "Rotina de vida.md"
+# CRM local de clientes (fora do repositório, nunca versionado); outra base com CEREBRO_CRM
+CRM_PADRAO = Path(os.environ.get("CEREBRO_CRM", Path.home() / "Documents" / "Corretagem" / "leads.db"))
 COMO_ESTUDAR = "Estudos/Como estudar.md"
 
 _ITEM = re.compile(r"^\s*- \[(?P<feito>[ xX])\] (?P<texto>.+?)\s*$")
@@ -162,7 +165,35 @@ def agenda_do_dia(raiz: str | Path, hoje: date) -> list[str]:
     return blocos
 
 
-def gerar_hoje(raiz: str | Path, hoje: date | None = None) -> Path:
+def retornos_crm(banco: str | Path | None, hoje: date) -> list[str]:
+    """Clientes com retorno vencido ou de hoje no CRM (só leitura), alvo A primeiro. Sem base: lista vazia."""
+    banco = Path(banco) if banco else None
+    if not banco or not banco.is_file():
+        return []
+    try:
+        con = sqlite3.connect(f"file:{banco.as_posix()}?mode=ro", uri=True)
+        try:
+            linhas = con.execute(
+                "select id, nome, status, coalesce(alvo, '-'), telefone, proximo_retorno from leads "
+                "where proximo_retorno is not null and proximo_retorno <= ? and status not in ('perdido') "
+                "order by case alvo when 'A' then 0 when 'B' then 1 when 'C' then 2 else 3 end, "
+                "coalesce(nota, 0) desc, proximo_retorno", (hoje.isoformat(),)).fetchall()
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return []
+    saida = []
+    for lid, nome, status, alvo, tel, prox in linhas:
+        atraso = "" if prox == hoje.isoformat() else f" · desde {_data_br(date.fromisoformat(prox))}"
+        digitos = re.sub(r"\D", "", tel or "")
+        if len(digitos) in (10, 11):  # DDD + número: o wa.me exige o 55 do Brasil
+            digitos = "55" + digitos
+        zap = f" · wa.me/{digitos}" if digitos else ""
+        saida.append(f"- [ ] #{lid} {nome} ({status}, alvo {alvo}){atraso}{zap}")
+    return saida
+
+
+def gerar_hoje(raiz: str | Path, hoje: date | None = None, crm: str | Path | None = None) -> Path:
     """Escreve Hoje.md: atrasadas, hoje, próximos 7 dias, sem data, fila do Claude e rascunhos para revisar."""
     raiz, hoje = Path(raiz), hoje or date.today()
     abertas = [t for t in ler_tarefas(raiz / TAREFAS) if not t.feito]
@@ -188,6 +219,9 @@ def gerar_hoje(raiz: str | Path, hoje: date | None = None) -> Path:
     agenda = agenda_do_dia(raiz, hoje)
     if agenda:
         partes += [f"## 🗓️ Seu dia ({_DIAS[hoje.weekday()]})", *agenda, ""]
+    retornos = retornos_crm(crm if crm is not None else CRM_PADRAO, hoje)
+    if retornos:
+        partes += [f"## 📞 Retornos de clientes ({len(retornos)})", *retornos, ""]
     if atrasadas:
         partes += ["## ⚠️ Atrasado", _lista(atrasadas), ""]
     partes += ["## Hoje", _lista(de_hoje, com_data=False), "",

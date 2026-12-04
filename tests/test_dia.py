@@ -415,3 +415,39 @@ def test_vagas_nunca_libera_git_nem_shell_livre():
 def test_uso_atual_tenta_de_novo_se_a_internet_ainda_nao_subiu():
     respostas = iter([[{"type": "result", "subtype": "error"}], [_limite(0.23)]])
     assert dia.uso_atual(lambda: iter(next(respostas)), espera=0)["semana"] == 0.23
+
+
+def _crm(tmp_path):
+    import sqlite3
+    banco = tmp_path / "leads.db"
+    con = sqlite3.connect(banco)
+    con.execute("create table leads(id integer primary key, nome text, status text, alvo text, nota integer,"
+                " telefone text, proximo_retorno text)")
+    con.executemany("insert into leads values (?,?,?,?,?,?,?)", [
+        (1, "Bia", "conversando", "B", 60, None, "2026-10-09"),
+        (2, "Caio", "novo", "A", 90, "(11) 98888-7777", "2026-10-07"),
+        (3, "Duda", "perdido", "A", 95, None, "2026-10-01"),
+        (4, "Edu", "visita", "A", 80, None, "2026-10-12"),
+    ])
+    con.commit()
+    con.close()
+    return banco
+
+
+def test_retornos_do_crm_alvo_a_primeiro_sem_perdidos_nem_futuros(tmp_path):
+    linhas = dia.retornos_crm(_crm(tmp_path), HOJE)
+    assert linhas == ["- [ ] #2 Caio (novo, alvo A) · desde quarta 07/10 · wa.me/5511988887777",
+                      "- [ ] #1 Bia (conversando, alvo B)"]
+
+
+def test_hoje_mostra_retornos_so_quando_ha_crm(tmp_path):
+    raiz = _cofre(tmp_path)
+    assert "Retornos de clientes" not in dia.gerar_hoje(raiz, HOJE).read_text(encoding="utf-8")
+    texto = dia.gerar_hoje(raiz, HOJE, crm=_crm(tmp_path)).read_text(encoding="utf-8")
+    assert "## 📞 Retornos de clientes (2)" in texto and "#2 Caio" in texto
+
+
+def test_crm_ausente_ou_quebrado_nao_derruba(tmp_path):
+    assert dia.retornos_crm(tmp_path / "nada.db", HOJE) == []
+    (tmp_path / "ruim.db").write_text("não é sqlite", encoding="utf-8")
+    assert dia.retornos_crm(tmp_path / "ruim.db", HOJE) == []
