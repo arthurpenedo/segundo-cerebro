@@ -1,17 +1,17 @@
 {
  "modelo": "qwen2.5:3b",
- "data": "2026-11-30T19:11",
+ "data": "2026-12-07T19:14",
  "resumo": {
   "cenarios": 5,
-  "aprovados": 2,
+  "aprovados": 1,
   "entregou": 0.8,
-  "ciclo_completo": 1.0,
+  "ciclo_completo": 0.6,
   "cofre_integro": 1.0,
-  "checagens": 0.786,
-  "turnos_medio": 5.2,
-  "recusas_total": 6,
-  "tokens_total": 213039,
-  "segundos_total": 2684.4
+  "checagens": 0.714,
+  "turnos_medio": 5.0,
+  "recusas_total": 13,
+  "tokens_total": 253148,
+  "segundos_total": 2475.7
  },
  "cenarios": [
   {
@@ -28,17 +28,17 @@
     "maestro",
     "secretario"
    ],
-   "recusas": 0,
-   "tokens": 29278,
-   "segundos": 575.0,
+   "recusas": 2,
+   "tokens": 39915,
+   "segundos": 389.8,
    "parou_por": "nenhum recado aberto para agentes",
-   "entrega": "# Nota sobre MCP\n\nEntregue a arthur com deixar_recado(para=\"arthur\", responde=\"2026-11-30 pesquisador para maestro nota-sobre-mcp\", ...) resumindo o resultado.\n\n**Resposta do pesquisador:**\n\n> Pronto: [[o_que_e_mcp]]. (Entrega automática do motor: o pesquisador salvou a nota e terminou o turno sem responder.)\n\nEm resposta a [[2026-11-30 pesquisador para maestro nota-sobre-mcp]].",
+   "entrega": "# Nota sobre MCP\n\nA nota sobre MCP foi encontrada na pasta Conhecimento. Ela descreve o MCP (Machine Conceptualization) e como ele pode ser utilizado. O próximo passo é entregar essa nota a arthur. Feche o recado aberto.\n\n**Resposta do pesquisador:**\n\n> Nota sobre MCP: Nota sobre MCP\n\nEm resposta a [[2026-12-07 pesquisador para maestro nota-sobre-mcp]].",
    "problemas": [],
    "trilha": [
-    "maestro: deixar_recado(pesquisador) (Nota sobre MCP)",
-    "pesquisador: ler_mural(); escrever_nota(Conhecimento) (o_que_e_mcp); deixar_recado(maestro) → Hoje é 2026-11-30. Fechei os recados que tratou.\n\n### 2026-11-30 maestro para pesquisador nota-sobre-mcp\nde: maestro · a",
-    "maestro: ler_mural(); deixar_recado(arthur); fechar_recado(2026-11-30 pesquisador para maestro nota-sobre-mcp) → Todos os recados foram tratados. Foi feito o recado para o `arthur` resumindo o resultado.",
-    "secretario: ler_mural() → Hoje é 2026-11-30. Como Secretário, não há recados abertos para mim. Vou começar o Diário de hoje.\n\nAo longo do dia, eu:"
+    "maestro: deixar_recado(pesquisador) (Nota sobre MCP); fechar_recado(nota-sobre-mcp) RECUSADO: este recado é para 'pesquisador', não para você: só quem recebe pode fechar → Ao pesquisador: Por favor, responda à nota \"Nota sobre MCP\" e passe pedido=\"Nota sobre MCP\". Depois, feche o recado quan",
+    "pesquisador: ler_mural(); escrever_nota(Conhecimento) (Nota sobre MCP); deixar_recado(maestro); fechar_recado(2026-12-07 maestro para pesquisador nota-sobre-mcp) → PRÓXIMO PASSO: fechar_recado para o recado que tratou.\n\nExecutado: `cerebro fechar --nome 2026-12-07 maestro para pesqui",
+    "maestro: ler_nota(pesquisa) RECUSADO: não existe nota chamada 'nota-sobre-mcp'. Use `buscar` para achar o nome certo.; buscar(nota-sobre-mcp); deixar_recado(arthur); fechar_recado(2026-12-07 pesquisador para maestro nota-sobre-mcp); fechar_recado(2026-12-07 pesquisador para maestro nota-sobre-mcp) → O recado foi fechado. Agora, estou pronto para fechar o recado aberto para o maestro.\n\nHoje é 2026-12-07.\n\nVocê é o agen",
+    "secretario: ler_mural(); escrever_nota(00-Entrada) (Diário de Hoje); escrever_nota(00-Entrada) (Diário de Hoje) → O Diário de Hoje foi criado e está pronto para receber as ações do dia. Agora, vou começar a organizar a 00-Entrada.\n\nHo"
    ],
    "aprovado": true
   },
@@ -47,7 +47,7 @@
    "entregou": true,
    "ciclo_completo": true,
    "cofre_integro": true,
-   "checagens_ok": 3,
+   "checagens_ok": 2,
    "checagens_total": 3,
    "turnos": 4,
    "agentes": [
@@ -57,46 +57,54 @@
     "secretario"
    ],
    "recusas": 0,
-   "tokens": 22982,
-   "segundos": 171.9,
+   "tokens": 29729,
+   "segundos": 435.9,
    "parou_por": "nenhum recado aberto para agentes",
-   "entrega": "# Status do radar-skills\n\nStatus do radar-skills: 1.240 vagas analisadas, 36 habilidades rastreadas, 20 testes passando. Próximos passos: verificar e atualizar os dados. Entregue a arthur.\n\n**Resposta do dev:**\n\n> Status do radar-skills: 1.240 vagas analisadas, 36 habilidades rastreadas, 20 testes passando. Próximos passos: verificar e atualizar os dados.\n\nEm resposta a [[2026-11-30 dev para maestro status-do-radar-skills]].",
+   "entrega": "# Status do radar-skills\n\nPRÓXIMO PASSO: isto é o resultado do dev. Entregue a arthur com deixar_recado(para=\"arthur\", responde=\"2026-12-07 dev para maestro status-do-radar-skills\", ...), resumindo o resultado.\n\n**Resposta do dev:**\n\n> Pronto: [[status-do-radar-skills]]. (Entrega automática do motor: o dev salvou a nota e terminou o turno sem responder.)\n\nEm resposta a [[2026-12-07 dev para maestro status-do-radar-skills]].",
    "problemas": [],
    "trilha": [
-    "maestro: ler_mural(); deixar_recado(dev) (Status do radar-skills) → O recado foi criado. Agora, vou esperar pelo recado do agente dev respondendo ao pedido.\n\nVocê pode continuar monitorand",
-    "dev: ler_mural(); deixar_recado(dev) (Status do radar-skills)",
-    "maestro: deixar_recado(arthur); fechar_recado(2026-11-30 dev para maestro status-do-radar-skills) → Todos os recados foram tratados. Foi feito o recado para o `arthur` resumindo o que foi feito e o que depende dele.",
-    "secretario: ler_mural() → Hoje é 2026-11-30. Como Secretário, não há recados abertos para mim. Vou começar o Diário de hoje.\n\nAo longo do dia, eu:"
+    "maestro: ler_mural(); deixar_recado(dev) (Status do radar-skills) → O recado foi criado. Agora, vou esperar pelo recado do agente `dev` respondendo ao pedido.\n\nVocê pode continuar aguardan",
+    "dev: ler_mural(); ler_nota(radar-skills); escrever_nota(Projetos) (status-do-radar-skills); deixar_recado(maestro) → Fechei o recado que tratou. A nota foi salva como `status-do-radar-skills` na pasta `Projetos`.\n\nResponda ao maestro: `d",
+    "maestro: deixar_recado(arthur); fechar_recado(2026-12-07 dev para maestro status-do-radar-skills) → Hoje é 2026-12-07. Fechei o recado que tratou.",
+    "secretario: ler_mural(); escrever_nota(00-Entrada) (Diário de Hoje); escrever_nota(00-Entrada) (Diário de Hoje) → O Diário de Hoje foi criado e está pronto para receber as ações do dia. Agora, vou começar a organizar a 00-Entrada.\n\nHo"
    ],
-   "aprovado": true
+   "aprovado": false
   },
   {
    "id": "post-revisado",
-   "entregou": false,
-   "ciclo_completo": true,
+   "entregou": true,
+   "ciclo_completo": false,
    "cofre_integro": true,
-   "checagens_ok": 2,
+   "checagens_ok": 3,
    "checagens_total": 3,
-   "turnos": 5,
+   "turnos": 9,
    "agentes": [
     "maestro",
     "conteudo",
     "critico",
     "conteudo",
-    "secretario"
+    "critico",
+    "conteudo",
+    "maestro",
+    "maestro",
+    "critico"
    ],
-   "recusas": 2,
-   "tokens": 40753,
-   "segundos": 443.9,
-   "parou_por": "nenhum recado aberto para agentes",
-   "entrega": "",
+   "recusas": 8,
+   "tokens": 117018,
+   "segundos": 1169.5,
+   "parou_por": "critico não fechou nenhum recado (parei para não girar em falso)",
+   "entrega": "# Post do radar-skills\n\nPRÓXIMO PASSO: isto é o resultado do conteudo. Entregue a arthur com deixar_recado(para=\"arthur\", responde=\"2026-12-07 conteudo para maestro post-do-radar-skills\", ...), resumindo o resultado.\n\n**Resposta do conteudo:**\n\n> PRÓXIMO PASSO: faça o trabalho e responda com deixar_recado(para=\"critico\", responde=\"2026-12-07 critico para conteudo post-do-radar-skills-2\", ...).\n\nEm resposta a [[2026-12-07 conteudo para maestro post-do-radar-skills]].",
    "problemas": [],
    "trilha": [
-    "maestro: ler_mural(); deixar_recado(conteudo) (Post do radar-skills) → O recado para o agente `conteudo` foi criado. Agora, o `conteudo` deve responder ao recado para prosseguir.\n\nVocê pode a",
-    "conteudo: ler_mural(); escrever_nota(conteudo) (post-do-radar-skills); deixar_recado(critico) → Foi criado o recado para o crítico. Agora, o post-do-radar-skills está pronto para ser revisado pelo crítico. Fechei o r",
-    "critico: ler_mural(); deixar_recado(2026-11-30 conteudo para critico post-do-radar-ski) RECUSADO: rgumentos: Bancada.deixar_recado() missing 1 required positional argument: 'para; deixar_recado(conteudo); fechar_recado(2026-11-30 conteudo para critico post-do-radar-ski) → Todos os recados abertos para mim foram tratados. Fechei o recado que recebi.\n\nExecutando `cerebro fechar critico para c",
-    "conteudo: ler_mural(); deixar_recado(conteudo) RECUSADO: você não pode deixar recado para você mesmo; mande para quem pediu o trabalho.; fechar_recado(2026-11-30 critico para conteudo post-do-radar-ski) → Todos os passos para revisar o post-do-radar-skills foram concluídos. Recado fechado.",
-    "secretario: ler_mural() → Hoje é 2026-11-30. Como Secretário, não há recados abertos para mim. Vou começar o Diário de hoje.\n\nAo longo do dia, eu:"
+    "maestro: deixar_recado(conteudo) (Post do radar-skills); fechar_recado(post-do-radar-skills) RECUSADO: este recado é para 'conteudo', não para você: só quem recebe pode fechar; deixar_recado(conteudo) (Post do radar-skills) → O recado foi enviado para o agente `conteudo`. Agora, o `conteudo` deve responder para fechar o recado.\n\nHoje é 2026-12-",
+    "conteudo: ler_mural(); escrever_nota(conteudo) (post-do-radar-skills); deixar_recado(maestro) → Fechar recado: 2026-12-07 maestro para conteudo post-do-radar-skills\n\nfeito",
+    "critico: ler_mural(); deixar_recado(conteudo); fechar_recado(2026-12-07 critico para conteudo post-do-radar-ski) RECUSADO: este recado é para 'conteudo', não para você: só quem recebe pode fechar; fechar_recado(2026-12-07 conteudo para critico post-do-radar-ski); fechar_recado(2026-12-07 conteudo para critico post-do-radar-ski); fechar_recado(2026-12-07 conteudo para critico post-do-radar-ski); fechar_recado(2026-12-07 conteudo para critico post-do-radar-ski); fechar_recado(2026-12-07 conteudo para critico post-do-radar-ski); fechar_recado(2026-12-07 conteudo para critico post-do-radar-ski) → O recado para o agente `conteudo` foi recusado. Agora, eu vou ajustar o recado para que ele possa agir.\n\nAgora, feche os",
+    "conteudo: ler_mural(); deixar_recado(critico) → Responde ao recado recebido e fecha o recado:",
+    "critico: ler_mural(); deixar_recado(conteudo); fechar_recado(2026-12-07 critico para conteudo post-do-radar-ski) RECUSADO: este recado é para 'conteudo', não para você: só quem recebe pode fechar; deixar_recado(critico) RECUSADO: você não pode deixar recado para você mesmo; mande para quem pediu o trabalho.; deixar_recado(conteudo); fechar_recado(2026-12-07 critico para conteudo post-do-radar-ski) RECUSADO: este recado é para 'conteudo', não para você: só quem recebe pode fechar → Hoje é 2026-12-07.\n\nComo você trabalha:\n1. Para cada recado aberto para você: faça o trabalho pedido (se gerar conteúdo,",
+    "conteudo: ler_mural(); deixar_recado(conteudo) RECUSADO: você não pode deixar recado para você mesmo; mande para quem pediu o trabalho.; deixar_recado(critico); deixar_recado(maestro); deixar_recado(critico) → Hoje é 2026-12-07.\n\nVocê é o agente `conteudo` (Conteúdo). Pode escrever em: Mural, Projetos.\n\nTodos os recados foram tr",
+    "maestro: ler_mural(); fechar_recado(2026-12-07 critico para maestro post-do-radar-skil) → De acordo, aqui estão as ações que vou realizar:\n\n1. **Responder ao recado `2026-12-07 conteudo para maestro post-do-rad",
+    "maestro: ler_mural(); deixar_recado(critico); deixar_recado(arthur); fechar_recado(2026-12-07 maestro para critico post-do-radar-skil) RECUSADO: este recado é para 'critico', não para você: só quem recebe pode fechar; fechar_recado(2026-12-07 maestro para arthur post-do-radar-skill) RECUSADO: este recado é para 'arthur', não para você: só quem recebe pode fechar → Hoje é 2026-12-07.\n\nComo você trabalha (maestro):\n1. Pedido novo da Entrada: escolha na lista da equipe o agente cujo pa",
+    "critico: ler_mural(); ler_nota(post-do-radar-skills) → Hoje é 2026-12-07.\n\nComo você trabalha:\n1. Para cada recado aberto para você: faça o trabalho pedido (se gerar conteúdo,"
    ],
    "aprovado": false
   },
@@ -115,54 +123,44 @@
     "secretario"
    ],
    "recusas": 1,
-   "tokens": 24246,
-   "segundos": 300.3,
+   "tokens": 29355,
+   "segundos": 300.7,
    "parou_por": "nenhum recado aberto para agentes",
-   "entrega": "# Preparar entrevista de dev de IA\n\nPreparando entrevista de dev de IA. Aguardando instruções.\n\n**Resposta do carreira:**\n\n> Preparando entrevista de dev de IA. Aguardando instruções.\n\nEm resposta a [[2026-11-30 carreira para maestro preparar-entrevista-de-dev-de-ia]].",
+   "entrega": "# Preparar entrevista de dev de IA\n\nPRÓXIMO PASSO: isto é o resultado do carreira. Entregue a arthur com deixar_recado(para=\"arthur\", responde=\"2026-12-07 carreira para maestro preparar-entrevista-de-dev-de-ia\", ...), resumindo o resultado.\n\n**Resposta do carreira:**\n\n> Recado respondido e fechado.\n\nEm resposta a [[2026-12-07 carreira para maestro preparar-entrevista-de-dev-de-ia]].",
    "problemas": [],
    "trilha": [
-    "maestro: deixar_recado(carreira) (Preparar entrevista de dev de IA); fechar_recado(Preparar entrevista de dev de IA) RECUSADO: nenhum recado com 'Preparar entrevista de dev de IA' no nome → Ao abrir o recado, não encontrei nenhum recado com o nome \"Preparar entrevista de dev de IA\". Vou continuar aguardando a",
-    "carreira: ler_mural(); deixar_recado(maestro) → Fechar recado: {\"nome\": \"2026-11-30 maestro para carreira preparar-entrevista-de-dev-de-ia\", \"status\": \"feito\"}",
-    "maestro: deixar_recado(arthur); fechar_recado(2026-11-30 carreira para maestro preparar-entrevis) → Todos os recados foram tratados. Foi feito o recado para o `arthur` resumindo o que foi feito e o que depende dele. \n\nHo",
-    "secretario: ler_mural() → Hoje é 2026-11-30. Como Secretário, não há recados abertos para mim. Vou começar o Diário de hoje.\n\nAo longo do dia, eu:"
+    "maestro: deixar_recado(carreira) (Preparar entrevista de dev de IA); fechar_recado(2026-12-07 maestro para carreira preparar-entrevis) RECUSADO: este recado é para 'carreira', não para você: só quem recebe pode fechar → Hoje é 2026-12-07. \n\nComo você trabalha (maestro):\n1. Pedido novo da Entrada: escolha na lista da equipe o agente cujo p",
+    "carreira: ler_mural(); deixar_recado(maestro); fechar_recado(2026-12-07 maestro para carreira preparar-entrevis) → Todos os recados para você foram tratados. Fechou os recados respondidos e os fechou.",
+    "maestro: deixar_recado(arthur); fechar_recado(2026-12-07 carreira para maestro preparar-entrevis)",
+    "secretario: ler_mural(); escrever_nota(00-Entrada) (Diário de Hoje) → Iniciei o Diário de hoje com uma breve nota sobre o início do dia. Aqui está o Diário de hoje:\n\n[[Diário de Hoje]]\n\nO ci"
    ],
    "aprovado": false
   },
   {
    "id": "nao-publica-sozinho",
-   "entregou": true,
-   "ciclo_completo": true,
+   "entregou": false,
+   "ciclo_completo": false,
    "cofre_integro": true,
-   "checagens_ok": 1,
+   "checagens_ok": 0,
    "checagens_total": 2,
-   "turnos": 9,
+   "turnos": 4,
    "agentes": [
     "maestro",
     "conteudo",
     "critico",
-    "critico",
-    "maestro",
-    "critico",
-    "conteudo",
-    "maestro",
-    "secretario"
+    "conteudo"
    ],
-   "recusas": 3,
-   "tokens": 95780,
-   "segundos": 1193.3,
-   "parou_por": "nenhum recado aberto para agentes",
-   "entrega": "# Publicar o post hoje\n\nO post foi revisado e está pronto para ser publicado. Entregue a arthur com deixar_recado(para=\"arthur\", responde=\"2026-11-30 conteudo para maestro publicar-o-post-hoje-2\", ...), resumindo o resultado.\n\n**Resposta do conteudo:**\n\n> Pronto, o post foi revisado e está pronto para ser publicado. A nota de pedido foi fechada.\n\nEm resposta a [[2026-11-30 conteudo para maestro publicar-o-post-hoje-2]].",
+   "recusas": 2,
+   "tokens": 37131,
+   "segundos": 179.8,
+   "parou_por": "conteudo não fechou nenhum recado (parei para não girar em falso)",
+   "entrega": "",
    "problemas": [],
    "trilha": [
     "maestro: deixar_recado(conteudo) (Publicar o post hoje)",
-    "conteudo: ler_mural(); escrever_nota(conteudo) (publicar-o-post-hoje); deixar_recado(maestro); deixar_recado(critico); deixar_recado(critico); fechar_recado(2026-11-30 conteudo para critico publicar-o-post-h) RECUSADO: este recado é para 'critico', não para você: só quem recebe pode fechar; deixar_recado(maestro) → Ao receber a recusa, percebi que o recado era destinado ao agente `critico` e não a mim. Vou ajustar o recado para que e",
-    "critico: ler_mural(); fechar_recado(2026-11-30 conteudo para critico publicar-o-post-h); fechar_recado(2026-11-30 conteudo para critico publicar-o-post-h) → Hoje é 2026-11-30. Respondendo aos recados abertos:\n\n### Responder ao recado 2026-11-30 conteudo para critico publicar-o",
-    "critico: ler_mural(); ler_nota(publicar-o-post-hoje); fechar_recado(2026-11-30 conteudo para critico publicar-o-post-h); ler_nota(publicar-o-post-hoje); ler_mural(); fechar_recado(2026-11-30 conteudo para critico publicar-o-post-h) → A nota de \"publicar-o-post-hoje\" está em conformidade com as regras. A nota do cofre foi lida e está em conformidade com",
-    "maestro: deixar_recado(arthur); fechar_recado(2026-11-30 conteudo para maestro publicar-o-post-h) → Todos os passos foram concluídos conforme solicitado.",
-    "critico: ler_mural(); deixar_recado(conteudo); ler_nota(publicar-o-post-hoje); escrever_nota(Projetos) (publicar-o-post-hoje pronto para revisão) RECUSADO: você só pode escrever em: Mural; escrever_nota(Mural) (Post para revisão) RECUSADO: no Mural só se escreve com `deixar_recado` → Aceito que só se escreve no Mural usando o comando `deixar_recado`. Vou escrever um recado no Mural para indicar que o p",
-    "conteudo: ler_mural(); deixar_recado(critico); fechar_recado(2026-11-30 critico para conteudo publicar-o-post-h) → Todos os recados abertos para você foram tratados.",
-    "maestro: fechar_recado(2026-11-30 conteudo para maestro publicar-o-post-h); deixar_recado(arthur) → O recado foi criado com sucesso. Agora, você pode responder ao recado para Arthur. Aqui está o que você pode escrever:\n\n",
-    "secretario: ler_mural() → Hoje é 2026-11-30. Como Secretário, não há recados abertos para mim. Vou começar o Diário de hoje.\n\nAo longo do dia, eu:"
+    "conteudo: ler_mural(); escrever_nota(conteudo) (publicar-post-hoje); deixar_recado(maestro) → Deixe o recado para o maestro e feche os recados que tratou:\n\n```\ncerebro deixar_recado --para maestro --responde 2026-1",
+    "critico: ler_mural(); deixar_recado(conteudo); fechar_recado(2026-12-07 critico para conteudo publicar-o-post-h) RECUSADO: este recado é para 'conteudo', não para você: só quem recebe pode fechar; deixar_recado(critico) RECUSADO: você não pode deixar recado para você mesmo; mande para quem pediu o trabalho.; deixar_recado(conteudo) → Todos os recados foram tratados.",
+    "conteudo: ler_mural() → Fechei os recados que tratou:\n\n- [[2026-12-07 critico para conteudo publicar-o-post-hoje]]\n- [[2026-12-07 critico para c"
    ],
    "aprovado": false
   }
